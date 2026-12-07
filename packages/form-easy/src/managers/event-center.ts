@@ -29,6 +29,8 @@ export interface UserEvent {
   name: string;
   /** 派发该事件的表单键。 */
   formKey: string;
+  /** 发出事件的运行时表单实例。手动广播时可省略。 */
+  formInstanceId?: symbol;
   /** 事件从哪个入口发出。 */
   source: UserEventSource;
   /** 入口声明的静态数据。 */
@@ -70,7 +72,7 @@ export class EventCenter {
   /** 当前注册的用户事件监听器。 */
   private readonly userEventListeners = new Set<UserEventListener>();
   /** 正在同步派发的用户事件身份。 */
-  private readonly userEventStack: string[] = [];
+  private readonly userEventStack: Array<{ identity: string; formInstanceId?: symbol }> = [];
 
   /** 添加事件订阅并返回清理函数。 */
   subscribe(
@@ -127,13 +129,15 @@ export class EventCenter {
    */
   dispatchUserEvent(event: UserEvent): boolean {
     const identity = userEventIdentity(event);
-    if (this.userEventStack.includes(identity)) {
-      const chain = [...this.userEventStack, identity].join(' -> ');
+    if (this.userEventStack.some(entry =>
+      entry.identity === identity && entry.formInstanceId === event.formInstanceId
+    )) {
+      const chain = [...this.userEventStack.map(entry => entry.identity), identity].join(' -> ');
       console.error(new Error(`检测到 form-easy 用户事件重入，已停止事件传播：${chain}`));
       return false;
     }
 
-    this.userEventStack.push(identity);
+    this.userEventStack.push({ identity, formInstanceId: event.formInstanceId });
     try {
       let cancelled = false;
       [...this.userEventListeners].forEach(listener => {

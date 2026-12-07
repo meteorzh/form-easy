@@ -385,6 +385,86 @@ describe('字段展示位', () => {
     open.mockRestore();
   });
 
+  it('共享 schema 和事件中心的表单隔离嵌套字段用户事件', async () => {
+    const schema = createPriceSchema();
+    schema.fields = [{
+      key: 'details',
+      name: '详情',
+      category: 'object',
+      defaultValue: { price: 0 },
+      fields: schema.fields
+    }];
+    const eventCenter = new EventCenter();
+    const renderer = createTestRenderer();
+    const page = await newSpecPage({
+      components: [FormEasy, FormEasyField, FormEasyObject],
+      template: () => (
+        <div>
+          <form-easy schema={schema} eventCenter={eventCenter} basicFieldRenderer={renderer} />
+          <form-easy schema={schema} eventCenter={eventCenter} basicFieldRenderer={renderer} />
+        </div>
+      )
+    });
+    await page.waitForChanges();
+    const [first, second] = Array.from(page.body.querySelectorAll('form-easy'));
+    const firstListener = jest.fn((event: Event) => event.preventDefault());
+    const secondListener = jest.fn();
+    first.addEventListener('userEvent', firstListener);
+    second.addEventListener('userEvent', secondListener);
+
+    const click = new MouseEvent('click', { bubbles: true, cancelable: true });
+    first.querySelector('.field-affix-link')!.dispatchEvent(click);
+
+    expect(firstListener).toHaveBeenCalledTimes(1);
+    expect(secondListener).not.toHaveBeenCalled();
+    expect(click.defaultPrevented).toBe(true);
+
+    // 同路径的另一个实例可以在当前事件的同步调用栈中发出事件。
+    first.addEventListener('userEvent', () => {
+      second.querySelector('.field-affix-link')!.dispatchEvent(
+        new MouseEvent('click', { bubbles: true, cancelable: true })
+      );
+    });
+    first.querySelector('.field-affix-link')!.dispatchEvent(
+      new MouseEvent('click', { bubbles: true, cancelable: true })
+    );
+    expect(firstListener).toHaveBeenCalledTimes(2);
+    expect(secondListener).toHaveBeenCalledTimes(1);
+  });
+
+  it('schema 换 key 后只转发当前 key 的实例事件', async () => {
+    const eventCenter = new EventCenter();
+    const schema = createPriceSchema();
+    const page = await renderForm(schema, eventCenter);
+    const form = page.root as HTMLFormEasyElement;
+    const instance = page.rootInstance as { schemaLoading: boolean };
+    // 首次加载结束后，schema setter 才接受新结构。
+    for (let attempt = 0; instance.schemaLoading && attempt < 40; attempt++) {
+      await new Promise(resolve => setTimeout(resolve, 0));
+      await page.waitForChanges();
+    }
+    expect(instance.schemaLoading).toBe(false);
+    const listener = jest.fn();
+    form.addEventListener('userEvent', listener);
+
+    form.querySelector('.field-affix-link')!.dispatchEvent(new MouseEvent('click'));
+    expect(listener).toHaveBeenCalledTimes(1);
+    const previousEvent = (listener.mock.calls[0][0] as CustomEvent<UserEvent>).detail;
+    expect(previousEvent.formInstanceId).toBeDefined();
+
+    form.schema = { ...schema, key: 'newOrder' };
+    await page.waitForChanges();
+    eventCenter.dispatchUserEvent(previousEvent);
+    expect(listener).toHaveBeenCalledTimes(1);
+
+    form.querySelector('.field-affix-link')!.dispatchEvent(new MouseEvent('click'));
+    expect(listener).toHaveBeenCalledTimes(2);
+    expect((listener.mock.calls[1][0] as CustomEvent<UserEvent>).detail).toMatchObject({
+      formKey: 'newOrder',
+      formInstanceId: previousEvent.formInstanceId
+    });
+  });
+
   it('图片只打开大图，Escape 关闭后焦点回到缩略图', async () => {
     const eventCenter = new EventCenter();
     const events: UserEvent[] = [];

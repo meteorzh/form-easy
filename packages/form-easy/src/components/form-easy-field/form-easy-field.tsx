@@ -75,6 +75,9 @@ export class FormEasyField implements HandleTarget {
   @Prop() valuePresent = true;
   /** 用于解析事件源标识的表单键。 */
   @Prop() formKey!: string;
+
+  /** 标识用户事件所属的运行时表单实例。 */
+  @Prop() formInstanceId?: symbol;
   /** 字段标签相对于编辑器的位置。 */
   @Prop() labelPosition: LabelPosition = 'left';
   /** 父级对象或数组字段是否处于禁用状态。 */
@@ -901,6 +904,7 @@ export class FormEasyField implements HandleTarget {
           field={this.field}
           fieldId={this.fieldId}
           formKey={this.formKey}
+          formInstanceId={this.formInstanceId}
           labelPosition={this.labelPosition}
           basicFieldRenderer={this.basicFieldRenderer}
           componentDataManager={this.componentDataManager}
@@ -922,6 +926,7 @@ export class FormEasyField implements HandleTarget {
           fields={this.field.fields ?? []}
           fieldId={this.fieldId}
           formKey={this.formKey}
+          formInstanceId={this.formInstanceId}
           labelPosition={this.labelPosition}
           basicFieldRenderer={this.basicFieldRenderer}
           componentDataManager={this.componentDataManager}
@@ -946,6 +951,7 @@ export class FormEasyField implements HandleTarget {
           field={this.field}
           fieldId={this.fieldId}
           formKey={this.formKey}
+          formInstanceId={this.formInstanceId}
           labelPosition={this.labelPosition}
           basicFieldRenderer={this.basicFieldRenderer}
           componentDataManager={this.componentDataManager}
@@ -977,6 +983,7 @@ export class FormEasyField implements HandleTarget {
     const allowed = matched.every(binding => this.eventCenter.dispatchUserEvent({
       name: binding.name,
       formKey: this.formKey,
+      ...(this.formInstanceId === undefined ? {} : { formInstanceId: this.formInstanceId }),
       source: {
         type: 'affix',
         fieldId: this.fieldId,

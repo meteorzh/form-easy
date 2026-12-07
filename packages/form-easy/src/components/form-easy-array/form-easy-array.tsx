@@ -21,6 +21,9 @@ export class FormEasyArray {
   @Prop() fieldId!: string;
   /** 所属表单的键。 */
   @Prop() formKey!: string;
+
+  /** 标识用户事件所属的运行时表单实例。 */
+  @Prop() formInstanceId?: symbol;
   /** 字段标签相对于编辑器的位置。 */
   @Prop() labelPosition: LabelPosition = 'left';
   /** 当前表单指定的基础字段渲染器。 */
@@ -296,6 +299,7 @@ export class FormEasyArray {
                       field={element}
                       fieldId={`${this.fieldId}[${index}]`}
                       formKey={this.formKey}
+                      formInstanceId={this.formInstanceId}
                       labelPosition={this.labelPosition}
                       basicFieldRenderer={this.basicFieldRenderer}
                       componentDataManager={this.componentDataManager}

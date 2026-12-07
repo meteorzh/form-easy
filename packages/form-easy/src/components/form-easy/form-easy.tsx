@@ -155,6 +155,7 @@ export class FormEasy {
   private reloadRunning = false;
   /** 取消当前用户事件桥接的函数。 */
   private removeUserEventListener?: () => void;
+  private readonly formInstanceId = Symbol();
 
   /** 当前表单生效的字段标签位置。 */
   private get labelPosition(): LabelPosition {
@@ -171,6 +172,8 @@ export class FormEasy {
     this.removeUserEventListener?.();
     this.removeUserEventListener = this.activeEventCenter.addUserEventListener(event => {
       if (!this.schema || event.formKey !== this.schema.key) return;
+      // 兼容外部通过 EventCenter 按表单键手动广播的事件。
+      if (event.formInstanceId !== undefined && event.formInstanceId !== this.formInstanceId) return;
       const domEvent = this.userEvent.emit(event);
       if (domEvent.defaultPrevented) return false;
     });
@@ -680,6 +683,7 @@ export class FormEasy {
                 field={field}
                 fieldId={`${schema.key}.${field.key}`}
                 formKey={schema.key}
+                formInstanceId={this.formInstanceId}
                 labelPosition={this.labelPosition}
                 parentDisabled={this.disabled}
                 basicFieldRenderer={this.basicFieldRenderer}

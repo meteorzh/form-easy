@@ -122,6 +122,10 @@ export namespace Components {
          */
         "fieldId": string;
         /**
+          * 标识用户事件所属的运行时表单实例。
+         */
+        "formInstanceId"?: symbol;
+        /**
           * 所属表单的键。
          */
         "formKey": string;
@@ -250,6 +254,10 @@ export namespace Components {
          */
         "fieldId": string;
         /**
+          * 标识用户事件所属的运行时表单实例。
+         */
+        "formInstanceId"?: symbol;
+        /**
           * 用于解析事件源标识的表单键。
          */
         "formKey": string;
@@ -332,6 +340,10 @@ export namespace Components {
          */
         "fields": FormFieldNode[];
         /**
+          * 标识用户事件所属的运行时表单实例。
+         */
+        "formInstanceId"?: symbol;
+        /**
           * 所属表单的键。
          */
         "formKey": string;
@@ -398,6 +410,10 @@ export namespace Components {
           * record 字段的完整唯一标识。
          */
         "fieldId": string;
+        /**
+          * 标识用户事件所属的运行时表单实例。
+         */
+        "formInstanceId"?: symbol;
         /**
           * 所属表单的键。
          */
@@ -842,6 +858,10 @@ declare namespace LocalJSX {
          */
         "fieldId": string;
         /**
+          * 标识用户事件所属的运行时表单实例。
+         */
+        "formInstanceId"?: symbol;
+        /**
           * 所属表单的键。
          */
         "formKey": string;
@@ -974,6 +994,10 @@ declare namespace LocalJSX {
          */
         "fieldId": string;
         /**
+          * 标识用户事件所属的运行时表单实例。
+         */
+        "formInstanceId"?: symbol;
+        /**
           * 用于解析事件源标识的表单键。
          */
         "formKey": string;
@@ -1064,6 +1088,10 @@ declare namespace LocalJSX {
          */
         "fields"?: FormFieldNode[];
         /**
+          * 标识用户事件所属的运行时表单实例。
+         */
+        "formInstanceId"?: symbol;
+        /**
           * 所属表单的键。
          */
         "formKey": string;
@@ -1134,6 +1162,10 @@ declare namespace LocalJSX {
           * record 字段的完整唯一标识。
          */
         "fieldId": string;
+        /**
+          * 标识用户事件所属的运行时表单实例。
+         */
+        "formInstanceId"?: symbol;
         /**
           * 所属表单的键。
          */

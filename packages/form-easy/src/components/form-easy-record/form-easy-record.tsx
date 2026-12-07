@@ -45,6 +45,9 @@ export class FormEasyRecord {
   @Prop() fieldId!: string;
   /** 所属表单的键。 */
   @Prop() formKey!: string;
+
+  /** 标识用户事件所属的运行时表单实例。 */
+  @Prop() formInstanceId?: symbol;
   /**
    * 外层表单的标签位置。
    * 键值条目内部使用 left，让“键/值”和对应控件同行显示。
@@ -452,6 +455,7 @@ export class FormEasyRecord {
                 field={this.getKeyEditorField(keyError)}
                 fieldId={`${this.fieldId}[${index}].key`}
                 formKey={this.formKey}
+                formInstanceId={this.formInstanceId}
                 labelPosition="left"
                 basicFieldRenderer={this.basicFieldRenderer}
                 componentDataManager={this.componentDataManager}
@@ -473,6 +477,7 @@ export class FormEasyRecord {
                 field={valueField}
                 fieldId={`${this.fieldId}[${index}].value`}
                 formKey={this.formKey}
+                formInstanceId={this.formInstanceId}
                 labelPosition="left"
                 basicFieldRenderer={this.basicFieldRenderer}
                 componentDataManager={this.componentDataManager}

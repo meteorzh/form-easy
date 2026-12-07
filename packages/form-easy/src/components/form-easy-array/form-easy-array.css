@@ -105,7 +105,6 @@
 
 .array-item:hover {
   border-color: #bfccdc;
-  box-shadow: 0 3px 12px rgb(15 23 42 / 5%);
 }
 
 .array-item.is-collapsed {

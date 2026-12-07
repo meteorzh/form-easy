@@ -17,7 +17,8 @@ import type {
   FormChangeDetail,
   FormLoadingDetail,
   FormReadyDetail,
-  FormSchema
+  FormSchema,
+  LabelPosition
 } from '../../types';
 import {
   supportedRulesByFieldType
@@ -46,6 +47,14 @@ const anonymousCreatorSchema: FormSchema = {
     !anonymousHiddenFieldKeys.has(field.key as string))
 };
 
+/** 固定标签位置时，配置区省略对应的编辑字段。 */
+function withoutLabelPosition(schema: FormSchema): FormSchema {
+  return { ...schema, fields: schema.fields.filter(field => field.key !== 'labelPosition') };
+}
+
+const fixedLabelCreatorSchema = withoutLabelPosition(creatorSchema);
+const fixedLabelAnonymousCreatorSchema = withoutLabelPosition(anonymousCreatorSchema);
+
 /** 为没有 key 的匿名表单生成默认 key；每次生成都不同，避免多个匿名表单在事件中心里冲突。 */
 function generateAnonymousFormKey(): string {
   return `anonymous_${Math.random().toString(36).slice(2, 10).padEnd(8, '0')}`;
@@ -54,7 +63,7 @@ function generateAnonymousFormKey(): string {
 /** 设计器未传入待编辑 Schema 时使用的初始目标表单。 */
 const defaultCreatedSchema: FormSchema = {
   key: 'newForm',
-  name: '未命名表单',
+  name: '',
   labelPosition: 'left',
   fields: [
     {
@@ -191,6 +200,17 @@ export class FormEasyCreator {
     this.storedAnonymous = anonymous;
     this.rebuildEditor(this.createdSchema);
   }
+  /** 设计器标题。留空时隐藏标题区域。 */
+  @Prop() designerTitle?: string;
+
+  /** 固定生成表单的字段标签位置，并隐藏配置区的对应选项。 */
+  @Prop() labelPosition?: LabelPosition;
+
+  @Watch('labelPosition')
+  protected handleLabelPositionChange(): void {
+    if (this.mounted) this.rebuildEditor(this.createdSchema);
+  }
+
   /** 右侧表单预览使用的基础字段渲染器；未传入时使用默认 H5 渲染器。 */
   @Prop() basicFieldRenderer?: BasicFieldRenderer | null;
   /** 设计器生成的 schema 或校验结果变化时触发。 */
@@ -437,17 +457,28 @@ export class FormEasyCreator {
     if (event.currentTarget !== this.creatorFormElement) return;
     // 只更新对外 schema。把省略 optional 字段后的输出再写回 value，
     // 会让这些字段的存在状态在 true/false 之间来回翻转。
-    const schema = this.composeSchema(event.detail.formData);
+    const schema = this.withFixedLabelPosition(this.composeSchema(event.detail.formData));
     // 内容没有变化的输出（例如配置区载入完成后的上报）不再打扰使用方。
     const changed = !areJsonValuesEqual(schema, this.reportedSchema);
     this.reportedSchema = schema;
     this.refreshCreatedSchema(schema, changed);
   };
 
+  private withFixedLabelPosition(value: CreatorFormValue): CreatorFormValue {
+    return this.labelPosition === undefined ? value : { ...value, labelPosition: this.labelPosition };
+  }
+
+  private get editorSchema(): FormSchema {
+    if (this.labelPosition === undefined) {
+      return this.storedAnonymous ? anonymousCreatorSchema : creatorSchema;
+    }
+    return this.storedAnonymous ? fixedLabelAnonymousCreatorSchema : fixedLabelCreatorSchema;
+  }
+
   /** 校验当前设计数据，并按需向使用方发送变化事件。 */
   private refreshCreatedSchema(value: CreatorFormValue, emitChange: boolean): void {
-    const schema = value as unknown as FormSchema;
-    const validation = validateFormSchema(value);
+    const schema = this.withFixedLabelPosition(value) as unknown as FormSchema;
+    const validation = validateFormSchema(schema);
     this.createdSchema = schema;
     this.schemaValidation = validation;
     this.previewRevision += 1;
@@ -545,21 +576,15 @@ export class FormEasyCreator {
 
     return (
       <section class="creator-shell">
-        <header class="creator-header">
-          <div>
+        {this.designerTitle?.trim() ? (
+          <header class="creator-header">
             <p class="creator-eyebrow">FORM EASY / CREATOR</p>
-            <h1>可视化表单设计器</h1>
+            <h1>{this.designerTitle}</h1>
             <p class="creator-description">
               维护字段与 definitions 引用，左侧修改配置，右侧实时生成并检查 JSON。
             </p>
-          </div>
-          <div class={`creator-status creator-status--${validationStatus}`} role="status">
-            <i aria-hidden="true"></i>
-            {this.schemaValidation.valid
-              ? 'Schema 可用'
-              : `${this.schemaValidation.errors.length} 个错误`}
-          </div>
-        </header>
+          </header>
+        ) : null}
 
         <div class="creator-workbench">
           <section class="creator-editor" aria-label="表单配置编辑器">
@@ -576,7 +601,7 @@ export class FormEasyCreator {
                 if (element) this.creatorFormElement = element;
               }}
               key={`creator-editor-${this.editorRevision}`}
-              schema={this.storedAnonymous ? anonymousCreatorSchema : creatorSchema}
+              schema={this.editorSchema}
               value={this.creatorFormValue}
               showLoadingOverlay={false}
               basicFieldRenderer={this.creatorRenderer}
@@ -593,6 +618,12 @@ export class FormEasyCreator {
               <div>
                 <span>02 / OUTPUT</span>
                 <h2>{this.outputMode === 'schema' ? '生成的 Schema' : '动态表单预览'}</h2>
+                <div class={`creator-status creator-status--${validationStatus}`} role="status">
+                  <i aria-hidden="true"></i>
+                  {this.schemaValidation.valid
+                    ? 'Schema 可用'
+                    : `${this.schemaValidation.errors.length} 个错误`}
+                </div>
               </div>
               {this.outputMode === 'schema' ? (
                 <button type="button" onClick={this.copySchema}>{copyLabel}</button>

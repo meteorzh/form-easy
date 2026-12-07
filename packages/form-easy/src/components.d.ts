@@ -167,6 +167,10 @@ export namespace Components {
          */
         "basicFieldRenderer"?: BasicFieldRenderer | null;
         /**
+          * 设计器标题。留空时隐藏标题区域。
+         */
+        "designerTitle"?: string;
+        /**
           * 获取驱动设计器界面的内置 schema。  该 schema 覆盖基础、对象、数组、record、definitions 引用和绑定等能力， 可作为复杂表单配置的参考示例。
          */
         "getDesignerSchema": () => Promise<FormSchema>;
@@ -178,6 +182,10 @@ export namespace Components {
           * 获取设计器当前 schema 的静态校验结果。
          */
         "getSchemaValidationResult": () => Promise<FormSchemaValidationResult>;
+        /**
+          * 固定生成表单的字段标签位置，并隐藏配置区的对应选项。
+         */
+        "labelPosition"?: LabelPosition;
         /**
           * 校验设计器当前生成的 schema 是否可以安全使用。
          */
@@ -907,6 +915,14 @@ declare namespace LocalJSX {
          */
         "basicFieldRenderer"?: BasicFieldRenderer | null;
         /**
+          * 设计器标题。留空时隐藏标题区域。
+         */
+        "designerTitle"?: string;
+        /**
+          * 固定生成表单的字段标签位置，并隐藏配置区的对应选项。
+         */
+        "labelPosition"?: LabelPosition;
+        /**
           * 设计器按新 value 开始重新载入时触发；载入期间的修改会被忽略。
          */
         "onFormLoading"?: (event: FormEasyCreatorCustomEvent<FormLoadingDetail>) => void;
@@ -1289,6 +1305,8 @@ declare namespace LocalJSX {
     }
     interface FormEasyCreatorAttributes {
         "anonymous": boolean;
+        "designerTitle": string;
+        "labelPosition": LabelPosition;
     }
     interface FormEasyCreatorJsonEditorAttributes {
         "mode": CreatorEditorMode;

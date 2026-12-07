@@ -99,29 +99,6 @@
               "required": true
             },
             {
-              "key": "required",
-              "name": "是否必填",
-              "category": "basic",
-              "dataType": "boolean",
-              "optional": true,
-              "defaultValue": false
-            },
-            {
-              "key": "hint",
-              "name": "字段提示",
-              "category": "basic",
-              "dataType": "string",
-              "optional": true,
-              "defaultValue": ""
-            },
-            {
-              "key": "affixes",
-              "name": "展示内容",
-              "$ref": "fieldAffixes",
-              "optional": true,
-              "hint": "只展示，不写入表单值。未设置时不输出。"
-            },
-            {
               "key": "dataType",
               "name": "基础字段数据类型",
               "category": "basic",
@@ -164,19 +141,6 @@
                 }
               ],
               "omitWhenHidden": true
-            },
-            {
-              "key": "defaultValue",
-              "name": "默认值 JSON",
-              "category": "basic",
-              "dataType": "string",
-              "component": "creator-json-editor",
-              "componentProperties": {
-                "placeholder": "例如：\"默认文本\"、18、true 或 null",
-                "rows": 1
-              },
-              "optional": true,
-              "defaultValue": null
             },
             {
               "key": "componentDataKey",
@@ -454,6 +418,42 @@
                 }
               ],
               "omitWhenHidden": true
+            },
+            {
+              "key": "required",
+              "name": "是否必填",
+              "category": "basic",
+              "dataType": "boolean",
+              "optional": true,
+              "defaultValue": false
+            },
+            {
+              "key": "hint",
+              "name": "字段提示",
+              "category": "basic",
+              "dataType": "string",
+              "optional": true,
+              "defaultValue": ""
+            },
+            {
+              "key": "affixes",
+              "name": "展示内容",
+              "$ref": "fieldAffixes",
+              "optional": true,
+              "hint": "只展示，不写入表单值。未设置时不输出。"
+            },
+            {
+              "key": "defaultValue",
+              "name": "默认值 JSON",
+              "category": "basic",
+              "dataType": "string",
+              "component": "creator-json-editor",
+              "componentProperties": {
+                "placeholder": "例如：\"默认文本\"、18、true 或 null",
+                "rows": 1
+              },
+              "optional": true,
+              "defaultValue": null
             },
             {
               "key": "rules",
@@ -757,56 +757,6 @@
           ]
         },
         {
-          "key": "required",
-          "name": "是否必填",
-          "category": "basic",
-          "dataType": "boolean",
-          "optional": true,
-          "defaultValue": false
-        },
-        {
-          "key": "optional",
-          "name": "可控制输出",
-          "category": "basic",
-          "dataType": "boolean",
-          "hint": "启用后，可在字段 label 区域控制该属性是否存在于最终结果对象中。",
-          "optional": true,
-          "defaultValue": false
-        },
-        {
-          "key": "omitNull",
-          "name": "空值不输出",
-          "category": "basic",
-          "dataType": "boolean",
-          "hint": "启用后，null 或 undefined 仍参与内部状态、事件和校验，但不会出现在父级输出对象中。",
-          "optional": true,
-          "defaultValue": false
-        },
-        {
-          "key": "omitWhenHidden",
-          "name": "隐藏时不输出",
-          "category": "basic",
-          "dataType": "boolean",
-          "hint": "启用后，字段隐藏时保留内部值，但不会出现在父级输出对象中。",
-          "optional": true,
-          "defaultValue": false
-        },
-        {
-          "key": "hint",
-          "name": "字段提示",
-          "category": "basic",
-          "dataType": "string",
-          "optional": true,
-          "defaultValue": ""
-        },
-        {
-          "key": "affixes",
-          "name": "展示内容",
-          "$ref": "fieldAffixes",
-          "optional": true,
-          "hint": "只展示，不写入表单值。未设置时不输出。"
-        },
-        {
           "key": "dataType",
           "name": "基础字段数据类型",
           "category": "basic",
@@ -850,19 +800,6 @@
             }
           ],
           "omitWhenHidden": true
-        },
-        {
-          "key": "defaultValue",
-          "name": "默认值 JSON",
-          "category": "basic",
-          "dataType": "string",
-          "component": "creator-json-editor",
-          "componentProperties": {
-            "placeholder": "例如：\"默认文本\"、18、true 或 null",
-            "rows": 1
-          },
-          "optional": true,
-          "defaultValue": null
         },
         {
           "key": "componentDataKey",
@@ -1147,6 +1084,69 @@
             }
           ],
           "omitWhenHidden": true
+        },
+        {
+          "key": "required",
+          "name": "是否必填",
+          "category": "basic",
+          "dataType": "boolean",
+          "optional": true,
+          "defaultValue": false
+        },
+        {
+          "key": "optional",
+          "name": "可控制输出",
+          "category": "basic",
+          "dataType": "boolean",
+          "hint": "启用后，可在字段 label 区域控制该属性是否存在于最终结果对象中。",
+          "optional": true,
+          "defaultValue": false
+        },
+        {
+          "key": "omitNull",
+          "name": "空值不输出",
+          "category": "basic",
+          "dataType": "boolean",
+          "hint": "启用后，null 或 undefined 仍参与内部状态、事件和校验，但不会出现在父级输出对象中。",
+          "optional": true,
+          "defaultValue": false
+        },
+        {
+          "key": "omitWhenHidden",
+          "name": "隐藏时不输出",
+          "category": "basic",
+          "dataType": "boolean",
+          "hint": "启用后，字段隐藏时保留内部值，但不会出现在父级输出对象中。",
+          "optional": true,
+          "defaultValue": false
+        },
+        {
+          "key": "hint",
+          "name": "字段提示",
+          "category": "basic",
+          "dataType": "string",
+          "optional": true,
+          "defaultValue": ""
+        },
+        {
+          "key": "affixes",
+          "name": "展示内容",
+          "$ref": "fieldAffixes",
+          "optional": true,
+          "hint": "只展示，不写入表单值。未设置时不输出。"
+        },
+        {
+          "key": "defaultValue",
+          "name": "默认值 JSON",
+          "category": "basic",
+          "dataType": "string",
+          "component": "creator-json-editor",
+          "componentProperties": {
+            "placeholder": "例如：\"默认文本\"、18、true 或 null",
+            "rows": 1
+          },
+          "optional": true,
+          "defaultValue": null
         },
         {
           "key": "rules",
@@ -1416,22 +1416,6 @@
           ]
         },
         {
-          "key": "required",
-          "name": "是否必填",
-          "category": "basic",
-          "dataType": "boolean",
-          "optional": true,
-          "defaultValue": false
-        },
-        {
-          "key": "hint",
-          "name": "字段提示",
-          "category": "basic",
-          "dataType": "string",
-          "optional": true,
-          "defaultValue": ""
-        },
-        {
           "key": "dataType",
           "name": "基础字段数据类型",
           "category": "basic",
@@ -1475,19 +1459,6 @@
             }
           ],
           "omitWhenHidden": true
-        },
-        {
-          "key": "defaultValue",
-          "name": "默认值 JSON",
-          "category": "basic",
-          "dataType": "string",
-          "component": "creator-json-editor",
-          "componentProperties": {
-            "placeholder": "例如：\"默认文本\"、18、true 或 null",
-            "rows": 1
-          },
-          "optional": true,
-          "defaultValue": null
         },
         {
           "key": "componentDataKey",
@@ -1772,6 +1743,35 @@
             }
           ],
           "omitWhenHidden": true
+        },
+        {
+          "key": "required",
+          "name": "是否必填",
+          "category": "basic",
+          "dataType": "boolean",
+          "optional": true,
+          "defaultValue": false
+        },
+        {
+          "key": "hint",
+          "name": "字段提示",
+          "category": "basic",
+          "dataType": "string",
+          "optional": true,
+          "defaultValue": ""
+        },
+        {
+          "key": "defaultValue",
+          "name": "默认值 JSON",
+          "category": "basic",
+          "dataType": "string",
+          "component": "creator-json-editor",
+          "componentProperties": {
+            "placeholder": "例如：\"默认文本\"、18、true 或 null",
+            "rows": 1
+          },
+          "optional": true,
+          "defaultValue": null
         },
         {
           "key": "rules",
@@ -2296,29 +2296,6 @@
           ]
         },
         {
-          "key": "required",
-          "name": "是否必填",
-          "category": "basic",
-          "dataType": "boolean",
-          "optional": true,
-          "defaultValue": false
-        },
-        {
-          "key": "hint",
-          "name": "字段提示",
-          "category": "basic",
-          "dataType": "string",
-          "optional": true,
-          "defaultValue": ""
-        },
-        {
-          "key": "affixes",
-          "name": "展示内容",
-          "$ref": "fieldAffixes",
-          "optional": true,
-          "hint": "只展示，不写入表单值。未设置时不输出。"
-        },
-        {
           "key": "dataType",
           "name": "基础字段数据类型",
           "category": "basic",
@@ -2362,19 +2339,6 @@
             }
           ],
           "omitWhenHidden": true
-        },
-        {
-          "key": "defaultValue",
-          "name": "默认值 JSON",
-          "category": "basic",
-          "dataType": "string",
-          "component": "creator-json-editor",
-          "componentProperties": {
-            "placeholder": "例如：\"默认文本\"、18、true 或 null",
-            "rows": 1
-          },
-          "optional": true,
-          "defaultValue": null
         },
         {
           "key": "componentDataKey",
@@ -2659,6 +2623,42 @@
             }
           ],
           "omitWhenHidden": true
+        },
+        {
+          "key": "required",
+          "name": "是否必填",
+          "category": "basic",
+          "dataType": "boolean",
+          "optional": true,
+          "defaultValue": false
+        },
+        {
+          "key": "hint",
+          "name": "字段提示",
+          "category": "basic",
+          "dataType": "string",
+          "optional": true,
+          "defaultValue": ""
+        },
+        {
+          "key": "affixes",
+          "name": "展示内容",
+          "$ref": "fieldAffixes",
+          "optional": true,
+          "hint": "只展示，不写入表单值。未设置时不输出。"
+        },
+        {
+          "key": "defaultValue",
+          "name": "默认值 JSON",
+          "category": "basic",
+          "dataType": "string",
+          "component": "creator-json-editor",
+          "componentProperties": {
+            "placeholder": "例如：\"默认文本\"、18、true 或 null",
+            "rows": 1
+          },
+          "optional": true,
+          "defaultValue": null
         },
         {
           "key": "rules",

@@ -14,6 +14,33 @@ describe('设计器直接维护 FormSchema', () => {
     expect(validation.issues).toEqual([]);
   });
 
+  it.each([false, true])('按属性显示标题并固定标签位置（匿名模式 %s）', async anonymous => {
+    const value: FormSchema = { key: 'custom', labelPosition: 'left', fields: [] };
+    const page = await newSpecPage({
+      components: [FormEasyCreator],
+      template: () => <form-easy-creator value={value} anonymous={anonymous} />
+    });
+    const creator = page.root as HTMLFormEasyCreatorElement;
+    const editorSchema = () => creator.querySelector('form-easy')!.schema;
+    expect(creator.querySelector('h1')).toBeNull();
+    expect(editorSchema().fields.some(field => field.key === 'labelPosition')).toBe(true);
+
+    creator.designerTitle = '编辑表单';
+    creator.labelPosition = 'right';
+    await page.waitForChanges();
+
+    expect(creator.querySelector('h1')?.textContent).toBe('编辑表单');
+    expect(editorSchema().fields.some(field => field.key === 'labelPosition')).toBe(false);
+    expect(await creator.getSchema()).toMatchObject({ key: 'custom', labelPosition: 'right' });
+
+    creator.designerTitle = '';
+    creator.labelPosition = undefined;
+    await page.waitForChanges();
+
+    expect(creator.querySelector('h1')).toBeNull();
+    expect(editorSchema().fields.some(field => field.key === 'labelPosition')).toBe(true);
+  });
+
   it('通过方法暴露驱动设计器的内置 Schema 作为示例数据', async () => {
     const page = await newSpecPage({
       components: [FormEasyCreator],

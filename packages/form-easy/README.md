@@ -64,6 +64,9 @@ form-easy {
 
 核心包还提供由动态表单 JSON 驱动的 `<form-easy-creator>` 可视化设计器，可实时生成并校验表单 schema；设计器能够维护 `definitions`，字段直接通过同级、可清空的 `$ref` 选择器切换内联与引用配置，并可安全设计递归表单。
 
+设计器支持可选属性 `designer-title`（JS/Vue 属性 `designerTitle`）。留空时不显示设计器标题。传入 `label-position`（JS/Vue 属性 `labelPosition`，取值 `left`、`top` 或 `right`）会固定生成的 schema 和预览中的标签位置，并隐藏配置表单里的「字段标签位置」选项。
+
+
 ## License
 
 Apache-2.0

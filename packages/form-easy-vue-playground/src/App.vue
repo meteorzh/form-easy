@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, ref } from 'vue';
-import type { FormSchema, UserEvent } from '@wenzhencn/form-easy';
+import { computed, defineAsyncComponent, ref, shallowRef } from 'vue';
+import type { FormSchema, LabelPosition, UserEvent } from '@wenzhencn/form-easy';
 import { FormEasy, FormEasyCreator } from '@wenzhencn/form-easy-vue';
 import { elementPlusRenderer } from './element-plus-renderer';
 import { playgroundVueRenderer } from './playground-vue-renderer';
@@ -16,6 +16,8 @@ const activeCreatorRenderer = ref<'h5' | 'elementPlus'>('h5');
 
 /** 设计器当前是否使用匿名模式：不显示表单 key 和表单名的输入。 */
 const creatorAnonymous = ref(false);
+const creatorDesignerTitle = shallowRef('');
+const creatorLabelPosition = shallowRef<LabelPosition | undefined>(undefined);
 
 /** 设计器是否正在载入表单配置；载入期间不能切换模式。 */
 const creatorLoading = ref(false);
@@ -28,7 +30,7 @@ const creatorRenderer = computed(() =>
 /** 设计器示例默认加载的不含字段的空白 schema。 */
 const blankCreatorSchema: FormSchema = {
   key: 'newForm',
-  name: '未命名表单',
+  name: '',
   labelPosition: 'left',
   fields: []
 };
@@ -1018,61 +1020,80 @@ const rendererTitle = computed(() =>
           <span>编辑模式切换左侧配置区是否显示表单 key 和表单名；预览渲染器只影响右侧“表单预览”，左侧配置区固定使用内置 H5 控件。</span>
         </div>
         <div class="creator-toolbar-actions">
-          <button
-            class="creator-schema-fill"
-            type="button"
-            @click="fillDesignerOwnSchema"
-          >
-            填入设计器自身 Schema
-          </button>
-          <button
-            class="creator-schema-fill"
-            type="button"
-            @click="fillComprehensiveCreatorSchema"
-          >
-            填入完整 Schema 示例
-          </button>
-          <div class="creator-renderer-switch" role="group" aria-label="设计器编辑模式">
-            <span class="creator-switch-label" aria-hidden="true">编辑模式</span>
+          <div class="creator-toolbar-group">
             <button
+              class="creator-schema-fill"
               type="button"
-              :class="{ active: !creatorAnonymous }"
-              :aria-pressed="!creatorAnonymous"
-              :disabled="creatorLoading"
-              title="显示表单 key 和表单名的输入"
-              @click="creatorAnonymous = false"
+              @click="fillDesignerOwnSchema"
             >
-              普通
+              填入设计器自身 Schema
             </button>
             <button
+              class="creator-schema-fill"
               type="button"
-              :class="{ active: creatorAnonymous }"
-              :aria-pressed="creatorAnonymous"
-              :disabled="creatorLoading"
-              title="不显示表单 key 和表单名的输入，缺少 key 时自动生成"
-              @click="creatorAnonymous = true"
+              @click="fillComprehensiveCreatorSchema"
             >
-              匿名
+              填入完整 Schema 示例
             </button>
           </div>
-          <div class="creator-renderer-switch" role="group" aria-label="右侧表单预览使用的渲染器">
-            <span class="creator-switch-label" aria-hidden="true">预览渲染器</span>
-            <button
-              type="button"
-              :class="{ active: activeCreatorRenderer === 'h5' }"
-              :aria-pressed="activeCreatorRenderer === 'h5'"
-              @click="activeCreatorRenderer = 'h5'"
-            >
-              H5
-            </button>
-            <button
-              type="button"
-              :class="{ active: activeCreatorRenderer === 'elementPlus' }"
-              :aria-pressed="activeCreatorRenderer === 'elementPlus'"
-              @click="activeCreatorRenderer = 'elementPlus'"
-            >
-              Element Plus
-            </button>
+          <div class="creator-toolbar-group creator-toolbar-properties">
+            <label class="creator-toolbar-setting">
+              <span>设计器标题</span>
+              <input v-model="creatorDesignerTitle" type="text" placeholder="留空隐藏标题" />
+            </label>
+            <label class="creator-toolbar-setting">
+              <span>字段标签位置</span>
+              <select v-model="creatorLabelPosition">
+                <option :value="undefined">在设计器内编辑</option>
+                <option value="left">固定为左侧</option>
+                <option value="top">固定为顶部</option>
+                <option value="right">固定为右侧</option>
+              </select>
+            </label>
+          </div>
+          <div class="creator-toolbar-group">
+            <div class="creator-renderer-switch" role="group" aria-label="设计器编辑模式">
+              <span class="creator-switch-label" aria-hidden="true">编辑模式</span>
+              <button
+                type="button"
+                :class="{ active: !creatorAnonymous }"
+                :aria-pressed="!creatorAnonymous"
+                :disabled="creatorLoading"
+                title="显示表单 key 和表单名的输入"
+                @click="creatorAnonymous = false"
+              >
+                普通
+              </button>
+              <button
+                type="button"
+                :class="{ active: creatorAnonymous }"
+                :aria-pressed="creatorAnonymous"
+                :disabled="creatorLoading"
+                title="不显示表单 key 和表单名的输入，缺少 key 时自动生成"
+                @click="creatorAnonymous = true"
+              >
+                匿名
+              </button>
+            </div>
+            <div class="creator-renderer-switch" role="group" aria-label="右侧表单预览使用的渲染器">
+              <span class="creator-switch-label" aria-hidden="true">预览渲染器</span>
+              <button
+                type="button"
+                :class="{ active: activeCreatorRenderer === 'h5' }"
+                :aria-pressed="activeCreatorRenderer === 'h5'"
+                @click="activeCreatorRenderer = 'h5'"
+              >
+                H5
+              </button>
+              <button
+                type="button"
+                :class="{ active: activeCreatorRenderer === 'elementPlus' }"
+                :aria-pressed="activeCreatorRenderer === 'elementPlus'"
+                @click="activeCreatorRenderer = 'elementPlus'"
+              >
+                Element Plus
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -1080,6 +1101,8 @@ const rendererTitle = computed(() =>
         ref="creatorElement"
         :value="creatorSchemaValue"
         :anonymous="creatorAnonymous"
+        :designer-title="creatorDesignerTitle"
+        :label-position="creatorLabelPosition"
         :basic-field-renderer="creatorRenderer"
         @loading="creatorLoading = true"
         @ready="creatorLoading = false"
@@ -1178,17 +1201,22 @@ body { margin: 0; }
 
 .creator-page { width: min(1440px, calc(100% - 48px)); margin: 0 auto; padding: 60px 0 80px; }
 
-.creator-example-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 32px; padding-bottom: 18px; border-bottom: 1px solid #d9deea; }
+.creator-example-toolbar { display: grid; gap: 16px; margin-bottom: 32px; padding-bottom: 18px; border-bottom: 1px solid #d9deea; }
 .creator-example-toolbar p { margin: 0 0 7px; color: #27354f; font: 750 10px/1 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .12em; }
 .creator-example-toolbar span { color: #748096; font-size: 12px; }
-.creator-toolbar-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; }
+.creator-toolbar-actions { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 20px; }
+.creator-toolbar-group { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; min-width: 0; }
+.creator-toolbar-properties { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 340px); }
+.creator-toolbar-setting { display: grid; gap: 6px; min-width: 0; }
+.creator-toolbar-setting input,
+.creator-toolbar-setting select { box-sizing: border-box; width: 100%; min-width: 0; height: 36px; padding: 6px 8px; border: 1px solid #d9deea; background: #fff; color: #26334a; font: inherit; font-size: 12px; }
 .creator-schema-fill,
 .creator-renderer-switch button { white-space: nowrap; }
 .creator-schema-fill { min-height: 36px; padding: 8px 14px; border: 1px solid #8caf60; color: #172033; background: #b9ff66; cursor: pointer; font: 750 11px/1 ui-monospace, SFMono-Regular, Consolas, monospace; transition: border-color .15s ease, background .15s ease, transform .15s ease; }
 .creator-schema-fill:hover { border-color: #6f9442; background: #adf255; }
 .creator-schema-fill:active { transform: translateY(1px); }
 .creator-schema-fill:focus-visible { outline: 2px solid #172033; outline-offset: 3px; }
-.creator-renderer-switch { display: flex; gap: 3px; padding: 3px; border: 1px solid #d9deea; background: #fff; }
+.creator-renderer-switch { display: flex; box-sizing: border-box; min-height: 36px; gap: 3px; padding: 3px; border: 1px solid #d9deea; background: #fff; }
 .creator-renderer-switch button { padding: 8px 11px; border: 0; color: #68758a; background: transparent; cursor: pointer; font: 700 11px/1 ui-monospace, SFMono-Regular, Consolas, monospace; transition: color .15s ease, background .15s ease; }
 .creator-renderer-switch button:hover { color: #101827; background: #f1f3f7; }
 .creator-renderer-switch button.active { color: #101827; background: #b9ff66; }
@@ -1259,10 +1287,6 @@ h1 { margin-bottom: 12px; color: #101827; font-size: clamp(32px, 5vw, 52px); let
 @media (max-width: 820px) {
   .workspace { width: min(100% - 32px, 640px); padding: 42px 0; }
   .creator-page { width: min(100% - 32px, 760px); padding: 42px 0 60px; }
-  .creator-example-toolbar { align-items: flex-start; flex-direction: column; }
-  .creator-toolbar-actions { align-items: stretch; flex-direction: column; width: 100%; }
-  .creator-schema-fill { width: 100%; }
-  .creator-renderer-switch { align-self: flex-start; }
   .masthead { padding: 0 16px; }
   .masthead p { display: none; }
   .view-nav { gap: 18px; margin-left: auto; }

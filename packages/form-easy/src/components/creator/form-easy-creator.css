@@ -60,10 +60,6 @@
 }
 
 .creator-header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 32px;
   margin-bottom: 34px;
 }
 
@@ -406,11 +402,6 @@
 }
 
 @media (max-width: 640px) {
-  .creator-header {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
   .creator-editor {
     padding-top: 24px;
   }

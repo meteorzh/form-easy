@@ -12,13 +12,16 @@ import type {
   FormEasyCreatorChangeDetail,
   FormLoadingDetail,
   FormReadyDetail,
-  FormSchema
+  FormSchema,
+  LabelPosition
 } from '@wenzhencn/form-easy';
 import { ensureFormEasyCustomElements } from './custom-elements';
 
 type FormEasyCreatorElement = HTMLElement & {
   value?: FormSchema;
   anonymous?: boolean;
+  designerTitle?: string;
+  labelPosition?: LabelPosition;
   basicFieldRenderer?: BasicFieldRenderer | null;
   getSchema?: () => Promise<FormSchema>;
   getDesignerSchema?: () => Promise<FormSchema>;
@@ -40,6 +43,8 @@ export const FormEasyCreator = defineComponent({
       type: Boolean,
       default: false
     },
+    designerTitle: String,
+    labelPosition: String as PropType<LabelPosition>,
     /** 设计器右侧预览使用的基础字段渲染器。 */
     basicFieldRenderer: {
       type: Object as PropType<BasicFieldRenderer | null | undefined>,
@@ -67,6 +72,8 @@ export const FormEasyCreator = defineComponent({
       if (!target) return;
       // 先同步模式再同步 value：匿名模式会校验 value 是否带 key。
       target.anonymous = props.anonymous;
+      target.designerTitle = props.designerTitle;
+      target.labelPosition = props.labelPosition;
       target.value = props.value;
       target.basicFieldRenderer = props.basicFieldRenderer;
     };
@@ -91,7 +98,7 @@ export const FormEasyCreator = defineComponent({
     });
 
     watch(
-      () => [props.value, props.anonymous, props.basicFieldRenderer],
+      () => [props.value, props.anonymous, props.designerTitle, props.labelPosition, props.basicFieldRenderer],
       syncProperties,
       { deep: false }
     );

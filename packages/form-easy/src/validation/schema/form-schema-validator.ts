@@ -57,6 +57,7 @@ const formFieldProperties = new Set([
   'key',
   'name',
   'category',
+  'style',
   'required',
   'optional',
   'omitNull',
@@ -80,6 +81,7 @@ const formFieldProperties = new Set([
 /** 字段定义引用允许配置的属性。 */
 const formFieldReferenceProperties = new Set([
   '$ref',
+  'style',
   'key',
   'name',
   'required',
@@ -97,6 +99,8 @@ const formFieldReferenceProperties = new Set([
   'eventSubscriptions',
   'binds'
 ]);
+/** 字段 style 对象允许配置的属性。 */
+const fieldStyleProperties = new Set(['layout']);
 /** 支持的字段分类。 */
 const fieldCategories = new Set<FieldCategory>([
   'basic',
@@ -302,6 +306,7 @@ function validateField(
     );
   } else {
     const field = value as unknown as FormField;
+    validateFieldStyle(value, field.category, path, context);
     validateSchemaRules(field, value.rules, propertyPath(path, 'rules'), context);
     validateFieldCategoryConfiguration(
       field,
@@ -375,6 +380,7 @@ function validateFieldReference(
     );
     return;
   }
+  validateFieldStyle(rawReference, field.category, path, context);
   if (field.category !== 'basic') {
     validateForbiddenProperties(
       rawReference,
@@ -452,6 +458,31 @@ function validateOptionalPropertyTypes(
       propertyPath(path, 'componentProperties'),
       'componentProperties 必须是普通对象。'
     );
+  }
+}
+
+/** 校验字段样式配置及其分类限制。 */
+function validateFieldStyle(
+  field: Record<string, unknown>,
+  category: FieldCategory,
+  path: string,
+  context: SchemaValidationContext
+): void {
+  if (!hasOwn(field, 'style')) return;
+  const stylePath = propertyPath(path, 'style');
+  const style = field.style;
+  if (!isPlainRecord(style)) {
+    context.addError('invalid-type', stylePath, '字段 style 必须是普通对象。');
+    return;
+  }
+  validateUnknownProperties(style, fieldStyleProperties, stylePath, context);
+  if (!hasOwn(style, 'layout')) return;
+
+  const layoutPath = propertyPath(stylePath, 'layout');
+  if (category !== 'record') {
+    context.addError('forbidden-property', layoutPath, 'style.layout 仅支持 record 字段。');
+  } else if (style.layout !== 'vertical' && style.layout !== 'horizontal') {
+    context.addError('invalid-value', layoutPath, 'style.layout 必须是 vertical 或 horizontal。');
   }
 }
 

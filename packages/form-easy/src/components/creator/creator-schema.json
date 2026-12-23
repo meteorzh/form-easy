@@ -52,6 +52,9 @@
       "key": "definitions",
       "name": "可复用字段定义",
       "category": "record",
+      "style": {
+        "layout": "vertical"
+      },
       "optional": true,
       "defaultValue": {},
       "kvDef": {
@@ -528,6 +531,9 @@
                     "key": "params",
                     "name": "绑定源参数",
                     "category": "record",
+                    "style": {
+                      "layout": "vertical"
+                    },
                     "required": true,
                     "hint": "参数名是自定义变量，参数值是源字段路径。例如填 status 和 ./accountStatus，resolver 就可以用 status 读取同级字段的当前值。",
                     "kvDef": {
@@ -668,6 +674,22 @@
               },
               "optional": true,
               "defaultValue": []
+            },
+            {
+              "$ref": "recordStyle",
+              "key": "style",
+              "name": "样式与布局",
+              "optional": true,
+              "omitWhenHidden": true,
+              "binds": [
+                {
+                  "target": "visible",
+                  "params": {
+                    "category": "./category"
+                  },
+                  "resolver": "return category === 'record';"
+                }
+              ]
             }
           ]
         }
@@ -684,6 +706,32 @@
     }
   ],
   "definitions": {
+    "recordStyle": {
+      "category": "object",
+      "fields": [
+        {
+          "key": "layout",
+          "name": "键值布局",
+          "category": "basic",
+          "dataType": "string",
+          "component": "select",
+          "componentData": [
+            {
+              "label": "纵向",
+              "value": "vertical"
+            },
+            {
+              "label": "横向",
+              "value": "horizontal"
+            }
+          ],
+          "componentProperties": {
+            "placeholder": "默认响应式布局"
+          },
+          "omitNull": true
+        }
+      ]
+    },
     "fieldDefinition": {
       "category": "object",
       "fields": [
@@ -1223,6 +1271,9 @@
                 "key": "params",
                 "name": "绑定源参数",
                 "category": "record",
+                "style": {
+                  "layout": "vertical"
+                },
                 "required": true,
                 "hint": "参数名是自定义变量，参数值是源字段路径。例如填 status 和 ./accountStatus，resolver 就可以用 status 读取同级字段的当前值。",
                 "kvDef": {
@@ -1363,6 +1414,24 @@
           },
           "optional": true,
           "defaultValue": []
+        },
+        {
+          "$ref": "recordStyle",
+          "key": "style",
+          "name": "样式与布局",
+          "optional": true,
+          "omitWhenHidden": true,
+          "binds": [
+            {
+              "target": "visible",
+              "params": {
+                "category": "./category",
+                "reference": "./$ref",
+                "definitions": "formEasyCreator.definitions"
+              },
+              "resolver": "return (reference ? definitions?.[reference]?.category : category) === 'record';"
+            }
+          ]
         }
       ]
     },
@@ -1850,6 +1919,9 @@
                 "key": "params",
                 "name": "绑定源参数",
                 "category": "record",
+                "style": {
+                  "layout": "vertical"
+                },
                 "required": true,
                 "hint": "参数名是自定义变量，参数值是源字段路径。例如填 status 和 ./accountStatus，resolver 就可以用 status 读取同级字段的当前值。",
                 "kvDef": {
@@ -1990,6 +2062,24 @@
           },
           "optional": true,
           "defaultValue": []
+        },
+        {
+          "$ref": "recordStyle",
+          "key": "style",
+          "name": "样式与布局",
+          "optional": true,
+          "omitWhenHidden": true,
+          "binds": [
+            {
+              "target": "visible",
+              "params": {
+                "category": "./category",
+                "reference": "./$ref",
+                "definitions": "formEasyCreator.definitions"
+              },
+              "resolver": "return (reference ? definitions?.[reference]?.category : category) === 'record';"
+            }
+          ]
         }
       ]
     },
@@ -2739,6 +2829,9 @@
                 "key": "params",
                 "name": "绑定源参数",
                 "category": "record",
+                "style": {
+                  "layout": "vertical"
+                },
                 "required": true,
                 "hint": "参数名是自定义变量，参数值是源字段路径。例如填 status 和 ./accountStatus，resolver 就可以用 status 读取同级字段的当前值。",
                 "kvDef": {
@@ -2879,6 +2972,24 @@
           },
           "optional": true,
           "defaultValue": []
+        },
+        {
+          "$ref": "recordStyle",
+          "key": "style",
+          "name": "样式与布局",
+          "optional": true,
+          "omitWhenHidden": true,
+          "binds": [
+            {
+              "target": "visible",
+              "params": {
+                "category": "./category",
+                "reference": "./$ref",
+                "definitions": "formEasyCreator.definitions"
+              },
+              "resolver": "return (reference ? definitions?.[reference]?.category : category) === 'record';"
+            }
+          ]
         }
       ]
     }

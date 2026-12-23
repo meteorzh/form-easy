@@ -631,6 +631,7 @@ const fieldValid = await form.validateField('profile.userName');
   key: 'metadata',
   name: '扩展属性',
   category: 'record',
+  style: { layout: 'vertical' },
   defaultValue: {
     environment: 'production',
     owner: 'form-easy'
@@ -659,6 +660,8 @@ const fieldValid = await form.validateField('profile.userName');
 ```
 
 `kvDef.key` 的字段分类和数据类型固定为 `basic/string`，并且始终必填；可以配置字符串规则、组件、组件数据和组件属性，但不需要重复声明 `category`、`dataType` 或 `required`。`kvDef.value` 与数组 `element` 一样，是不含 `key`、`name` 的匿名字段定义，也可以通过 `{ $ref: '定义名' }` 复用或递归引用 `definitions`。
+
+字段的样式与布局配置放在 `style` 下。Record 字段的 `style.layout` 支持 `vertical`（键和值上下排列）和 `horizontal`（左右排列）。省略时沿用响应式布局，屏幕宽度不超过 720px 时上下排列。
 
 Record 的运行值是普通对象 `Record<string, unknown>`。编辑器内部使用稳定条目标识，因此连续修改 key 不会造成输入框失焦。重复 key 以及 `__proto__`、`constructor`、`prototype` 等危险属性名会阻止值提交并显示错误；属性名为空只由 key 字段的必填校验提示，不会再被 record 组件单独拦截。动态条目的内部字段标识采用 `form.record[0].key` 和 `form.record[0].value` 形式，删除条目后索引会按当前顺序重新编号。Record 的 `required` 与对象字段一致：只有 `null` / `undefined` 不通过，已经创建的 `{}` 可以通过；如需限制动态属性数量，请使用 `minLength` / `maxLength`。
 

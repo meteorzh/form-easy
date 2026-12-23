@@ -226,6 +226,10 @@
   min-width: 0;
 }
 
+.record-entry-fields[data-layout="vertical"] {
+  grid-template-columns: minmax(min-content, 1fr);
+}
+
 .record-entry-key,
 .record-entry-value {
   min-width: 0;
@@ -337,7 +341,7 @@
 }
 
 @media (max-width: 720px) {
-  .record-entry-fields {
+  .record-entry-fields:not([data-layout="horizontal"]) {
     grid-template-columns: 1fr;
   }
 }

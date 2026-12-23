@@ -449,7 +449,7 @@ export class FormEasyRecord {
           id={contentId}
           hidden={!entryExpanded}
         >
-          <div class="record-entry-fields">
+          <div class="record-entry-fields" data-layout={this.field.style?.layout}>
             <div class="record-entry-key">
               <form-easy-field
                 field={this.getKeyEditorField(keyError)}

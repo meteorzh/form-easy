@@ -204,8 +204,19 @@ export interface FormFieldHint {
   content: string;
 }
 
+/** Record 条目中键和值的排列方向。 */
+export type RecordFieldLayout = 'vertical' | 'horizontal';
+
+/** 字段渲染的样式与布局配置。 */
+export interface FormFieldStyle {
+  /** Record 键值布局。省略时沿用响应式布局。 */
+  layout?: RecordFieldLayout;
+}
+
 /** 所有字段分类共享的实例配置。 */
 export interface FormFieldCommonConfiguration {
+  /** 字段渲染的样式与布局配置。 */
+  style?: FormFieldStyle;
   /** 当前字段是否必填。 */
   required?: boolean;
   /** 当前字段按顺序执行的同步校验规则。 */
@@ -361,6 +372,8 @@ export type AnonymousFormField = FormFieldDefinition & AnonymousFormFieldIdentit
 
 /** 字段引用允许覆盖的通用实例配置。 */
 export interface FormFieldReferenceCommonOverrides {
+  /** 整份替换模板的样式与布局配置。 */
+  style?: FormFieldStyle;
   /** 覆盖模板的必填状态。 */
   required?: boolean;
   /** 覆盖模板的同步校验规则。 */

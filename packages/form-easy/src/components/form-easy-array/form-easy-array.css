@@ -129,6 +129,13 @@
   border-bottom-color: transparent;
 }
 
+.array-item-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+}
+
 .array-item-toggle {
   display: inline-flex;
   flex: 1;
@@ -257,12 +264,18 @@
   transform: translateY(-1px);
 }
 
+.array-action--move,
 .array-action--remove {
   min-height: 25px;
   padding: 3px 6px;
   background: transparent;
   color: #64748b;
   font-size: 12px;
+}
+
+.array-action--move:hover:not(:disabled) {
+  background: #eff6ff;
+  color: var(--array-accent);
 }
 
 .array-action--remove:hover:not(:disabled) {

@@ -234,7 +234,7 @@ export class FormEasyCreator {
   /** 复制操作的短暂反馈状态。 */
   @State() private copyState: 'idle' | 'success' | 'error' = 'idle';
   /** 右侧检查区域当前展示的内容。 */
-  @State() private outputMode: 'schema' | 'preview' = 'schema';
+  @State() private outputMode: 'schema' | 'preview' = 'preview';
   /** 生成 schema 或预览渲染器变化时用于重建预览表单。 */
   @State() private previewRevision = 0;
   /** 当前是否正在按新 value 重新载入设计器。 */
@@ -615,8 +615,8 @@ export class FormEasyCreator {
 
           <aside class="creator-output" aria-label="生成结果">
             <div class="creator-output-heading">
-              <div>
-                <span>02 / OUTPUT</span>
+              <div class="creator-output-title">
+                <span>02</span>
                 <h2>{this.outputMode === 'schema' ? '生成的 Schema' : '动态表单预览'}</h2>
                 <div class={`creator-status creator-status--${validationStatus}`} role="status">
                   <i aria-hidden="true"></i>
@@ -632,19 +632,19 @@ export class FormEasyCreator {
             <nav class="creator-output-modes" aria-label="输出查看模式">
               <button
                 type="button"
-                class={{ active: this.outputMode === 'schema' }}
-                aria-pressed={this.outputMode === 'schema' ? 'true' : 'false'}
-                onClick={() => this.changeOutputMode('schema')}
-              >
-                JSON Schema
-              </button>
-              <button
-                type="button"
                 class={{ active: this.outputMode === 'preview' }}
                 aria-pressed={this.outputMode === 'preview' ? 'true' : 'false'}
                 onClick={() => this.changeOutputMode('preview')}
               >
                 表单预览
+              </button>
+              <button
+                type="button"
+                class={{ active: this.outputMode === 'schema' }}
+                aria-pressed={this.outputMode === 'schema' ? 'true' : 'false'}
+                onClick={() => this.changeOutputMode('schema')}
+              >
+                JSON Schema
               </button>
             </nav>
             <div class="creator-output-content">

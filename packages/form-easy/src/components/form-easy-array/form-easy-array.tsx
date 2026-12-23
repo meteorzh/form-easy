@@ -12,7 +12,7 @@ import type { BasicFieldRenderer } from '../../renderers/basic-field-renderer';
 import type { FormField, LabelPosition } from '../../types';
 
 
-/** 为数组字段提供添加和删除编辑功能。 */
+/** 为数组字段提供添加、删除和排序功能。 */
 @Component({ tag: 'form-easy-array', styleUrl: 'form-easy-array.css' })
 export class FormEasyArray {
   /** 数组字段定义。 */
@@ -69,7 +69,7 @@ export class FormEasyArray {
     this.publishInitialItemValues();
   }
 
-  /** 延迟到数组元素完成增删或外部同步后发布当前值。 */
+  /** 延迟到数组元素完成结构变更或外部同步后发布当前值。 */
   componentDidRender(): void {
     if (!this.shouldPublishInitialItemValues) return;
     this.shouldPublishInitialItemValues = false;
@@ -138,6 +138,25 @@ export class FormEasyArray {
     this.shouldPublishInitialItemValues = true;
     this.valueChange.emit(this.items);
   };
+
+  /** 交换相邻数组项及其展开状态。 */
+  private moveItem(index: number, direction: -1 | 1): void {
+    const targetIndex = index + direction;
+    if (this.disabled || index < 0 || index >= this.items.length
+      || targetIndex < 0 || targetIndex >= this.items.length) return;
+
+    const items = [...this.items];
+    items[index] = this.items[targetIndex];
+    items[targetIndex] = this.items[index];
+    this.items = items;
+    this.collapsedItemIndexes = this.collapsedItemIndexes.map(itemIndex => {
+      if (itemIndex === index) return targetIndex;
+      if (itemIndex === targetIndex) return index;
+      return itemIndex;
+    });
+    this.shouldPublishInitialItemValues = true;
+    this.valueChange.emit(items);
+  }
 
   /** 为当前数组的直接元素发布 onChange 初始化事件。 */
   private publishInitialItemValues(): void {
@@ -276,19 +295,45 @@ export class FormEasyArray {
                       </svg>
                       <span>第 {index + 1} 项</span>
                     </button>
-                    <button
-                      class="array-action array-action--remove"
-                      type="button"
-                      disabled={this.disabled}
-                      aria-label={`删除第 ${index + 1} 项`}
-                      title={`删除第 ${index + 1} 项`}
-                      onClick={() => this.removeItem(index)}
-                    >
-                      <svg aria-hidden="true" viewBox="0 0 20 20">
-                        <path d="M4 6h12M8 6V4h4v2m-6 0 1 10h6l1-10M8.5 9v4M11.5 9v4" />
-                      </svg>
-                      <span>删除</span>
-                    </button>
+                    <div class="array-item-actions">
+                      <button
+                        class="array-action array-action--move"
+                        type="button"
+                        disabled={this.disabled || index === 0}
+                        aria-label={`上移第 ${index + 1} 项`}
+                        title="上移"
+                        onClick={() => this.moveItem(index, -1)}
+                      >
+                        <svg aria-hidden="true" viewBox="0 0 20 20">
+                          <path d="M10 15V5m-4 4 4-4 4 4" />
+                        </svg>
+                      </button>
+                      <button
+                        class="array-action array-action--move"
+                        type="button"
+                        disabled={this.disabled || index === this.items.length - 1}
+                        aria-label={`下移第 ${index + 1} 项`}
+                        title="下移"
+                        onClick={() => this.moveItem(index, 1)}
+                      >
+                        <svg aria-hidden="true" viewBox="0 0 20 20">
+                          <path d="M10 5v10m-4-4 4 4 4-4" />
+                        </svg>
+                      </button>
+                      <button
+                        class="array-action array-action--remove"
+                        type="button"
+                        disabled={this.disabled}
+                        aria-label={`删除第 ${index + 1} 项`}
+                        title={`删除第 ${index + 1} 项`}
+                        onClick={() => this.removeItem(index)}
+                      >
+                        <svg aria-hidden="true" viewBox="0 0 20 20">
+                          <path d="M4 6h12M8 6V4h4v2m-6 0 1 10h6l1-10M8.5 9v4M11.5 9v4" />
+                        </svg>
+                        <span>删除</span>
+                      </button>
+                    </div>
                   </header>
                   <div
                     class="array-item-content"

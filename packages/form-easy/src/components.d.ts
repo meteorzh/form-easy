@@ -83,7 +83,7 @@ export namespace Components {
         "value": Record<string, unknown> | undefined;
     }
     /**
-     * 为数组字段提供添加和删除编辑功能。
+     * 为数组字段提供添加、删除和排序功能。
      */
     interface FormEasyArray {
         /**
@@ -586,7 +586,7 @@ declare global {
         "valueChange": unknown[];
     }
     /**
-     * 为数组字段提供添加和删除编辑功能。
+     * 为数组字段提供添加、删除和排序功能。
      */
     interface HTMLFormEasyArrayElement extends Components.FormEasyArray, HTMLStencilElement {
         addEventListener<K extends keyof HTMLFormEasyArrayElementEventMap>(type: K, listener: (this: HTMLFormEasyArrayElement, ev: FormEasyArrayCustomEvent<HTMLFormEasyArrayElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -827,7 +827,7 @@ declare namespace LocalJSX {
         "value"?: Record<string, unknown> | undefined;
     }
     /**
-     * 为数组字段提供添加和删除编辑功能。
+     * 为数组字段提供添加、删除和排序功能。
      */
     interface FormEasyArray {
         /**
@@ -1373,7 +1373,7 @@ declare module "@stencil/core" {
              */
             "form-easy": LocalJSX.IntrinsicElements["form-easy"] & JSXBase.HTMLAttributes<HTMLFormEasyElement>;
             /**
-             * 为数组字段提供添加和删除编辑功能。
+             * 为数组字段提供添加、删除和排序功能。
              */
             "form-easy-array": LocalJSX.IntrinsicElements["form-easy-array"] & JSXBase.HTMLAttributes<HTMLFormEasyArrayElement>;
             /**

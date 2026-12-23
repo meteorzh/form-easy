@@ -529,10 +529,11 @@
                     "name": "绑定源参数",
                     "category": "record",
                     "required": true,
-                    "hint": "参数名可在 resolver 中直接引用，参数值使用相对或完整字段标识。",
+                    "hint": "参数名是自定义变量，参数值是源字段路径。例如填 status 和 ./accountStatus，resolver 就可以用 status 读取同级字段的当前值。",
                     "kvDef": {
                       "key": {
                         "name": "参数名",
+                        "hint": "自定义 JavaScript 变量名，例如 status。",
                         "rules": [
                           {
                             "type": "pattern",
@@ -541,15 +542,16 @@
                           }
                         ],
                         "componentProperties": {
-                          "placeholder": "例如 enabled"
+                          "placeholder": "例如 status"
                         }
                       },
                       "value": {
                         "category": "basic",
                         "dataType": "string",
                         "required": true,
+                        "hint": "填写字段路径：./accountStatus 表示同级，../accountStatus 表示上一级，profile.accountStatus 表示表单 key 为 profile 的顶层字段。",
                         "componentProperties": {
-                          "placeholder": "例如 ./enabled 或 otherForm.enabled"
+                          "placeholder": "例如 ./accountStatus"
                         }
                       }
                     }
@@ -562,11 +564,11 @@
                     "omitNull": true,
                     "component": "creator-json-editor",
                     "componentProperties": {
-                      "placeholder": "例如：return sourceFieldValue === 'enabled';",
+                      "placeholder": "例如：return status === 'enabled';",
                       "rows": 3,
                       "mode": "text"
                     },
-                    "hint": "可直接引用 params 中声明的全部参数；多参数时必填。"
+                    "hint": "直接用参数名读取源字段值。只有一个参数时可留空，直接使用该字段的值；有多个参数时必填。"
                   }
                 ]
               },
@@ -1222,10 +1224,11 @@
                 "name": "绑定源参数",
                 "category": "record",
                 "required": true,
-                "hint": "参数名可在 resolver 中直接引用，参数值使用相对或完整字段标识。",
+                "hint": "参数名是自定义变量，参数值是源字段路径。例如填 status 和 ./accountStatus，resolver 就可以用 status 读取同级字段的当前值。",
                 "kvDef": {
                   "key": {
                     "name": "参数名",
+                    "hint": "自定义 JavaScript 变量名，例如 status。",
                     "rules": [
                       {
                         "type": "pattern",
@@ -1234,15 +1237,16 @@
                       }
                     ],
                     "componentProperties": {
-                      "placeholder": "例如 enabled"
+                      "placeholder": "例如 status"
                     }
                   },
                   "value": {
                     "category": "basic",
                     "dataType": "string",
                     "required": true,
+                    "hint": "填写字段路径：./accountStatus 表示同级，../accountStatus 表示上一级，profile.accountStatus 表示表单 key 为 profile 的顶层字段。",
                     "componentProperties": {
-                      "placeholder": "例如 ./enabled 或 otherForm.enabled"
+                      "placeholder": "例如 ./accountStatus"
                     }
                   }
                 }
@@ -1255,11 +1259,11 @@
                 "omitNull": true,
                 "component": "creator-json-editor",
                 "componentProperties": {
-                  "placeholder": "例如：return sourceFieldValue === 'enabled';",
+                  "placeholder": "例如：return status === 'enabled';",
                   "rows": 3,
                   "mode": "text"
                 },
-                "hint": "可直接引用 params 中声明的全部参数；多参数时必填。"
+                "hint": "直接用参数名读取源字段值。只有一个参数时可留空，直接使用该字段的值；有多个参数时必填。"
               }
             ]
           },
@@ -1847,10 +1851,11 @@
                 "name": "绑定源参数",
                 "category": "record",
                 "required": true,
-                "hint": "参数名可在 resolver 中直接引用，参数值使用相对或完整字段标识。",
+                "hint": "参数名是自定义变量，参数值是源字段路径。例如填 status 和 ./accountStatus，resolver 就可以用 status 读取同级字段的当前值。",
                 "kvDef": {
                   "key": {
                     "name": "参数名",
+                    "hint": "自定义 JavaScript 变量名，例如 status。",
                     "rules": [
                       {
                         "type": "pattern",
@@ -1859,15 +1864,16 @@
                       }
                     ],
                     "componentProperties": {
-                      "placeholder": "例如 enabled"
+                      "placeholder": "例如 status"
                     }
                   },
                   "value": {
                     "category": "basic",
                     "dataType": "string",
                     "required": true,
+                    "hint": "填写字段路径：./accountStatus 表示同级，../accountStatus 表示上一级，profile.accountStatus 表示表单 key 为 profile 的顶层字段。",
                     "componentProperties": {
-                      "placeholder": "例如 ./enabled 或 otherForm.enabled"
+                      "placeholder": "例如 ./accountStatus"
                     }
                   }
                 }
@@ -1880,11 +1886,11 @@
                 "omitNull": true,
                 "component": "creator-json-editor",
                 "componentProperties": {
-                  "placeholder": "例如：return sourceFieldValue === 'enabled';",
+                  "placeholder": "例如：return status === 'enabled';",
                   "rows": 3,
                   "mode": "text"
                 },
-                "hint": "可直接引用 params 中声明的全部参数；多参数时必填。"
+                "hint": "直接用参数名读取源字段值。只有一个参数时可留空，直接使用该字段的值；有多个参数时必填。"
               }
             ]
           },
@@ -2734,10 +2740,11 @@
                 "name": "绑定源参数",
                 "category": "record",
                 "required": true,
-                "hint": "参数名可在 resolver 中直接引用，参数值使用相对或完整字段标识。",
+                "hint": "参数名是自定义变量，参数值是源字段路径。例如填 status 和 ./accountStatus，resolver 就可以用 status 读取同级字段的当前值。",
                 "kvDef": {
                   "key": {
                     "name": "参数名",
+                    "hint": "自定义 JavaScript 变量名，例如 status。",
                     "rules": [
                       {
                         "type": "pattern",
@@ -2746,15 +2753,16 @@
                       }
                     ],
                     "componentProperties": {
-                      "placeholder": "例如 enabled"
+                      "placeholder": "例如 status"
                     }
                   },
                   "value": {
                     "category": "basic",
                     "dataType": "string",
                     "required": true,
+                    "hint": "填写字段路径：./accountStatus 表示同级，../accountStatus 表示上一级，profile.accountStatus 表示表单 key 为 profile 的顶层字段。",
                     "componentProperties": {
-                      "placeholder": "例如 ./enabled 或 otherForm.enabled"
+                      "placeholder": "例如 ./accountStatus"
                     }
                   }
                 }
@@ -2767,11 +2775,11 @@
                 "omitNull": true,
                 "component": "creator-json-editor",
                 "componentProperties": {
-                  "placeholder": "例如：return sourceFieldValue === 'enabled';",
+                  "placeholder": "例如：return status === 'enabled';",
                   "rows": 3,
                   "mode": "text"
                 },
-                "hint": "可直接引用 params 中声明的全部参数；多参数时必填。"
+                "hint": "直接用参数名读取源字段值。只有一个参数时可留空，直接使用该字段的值；有多个参数时必填。"
               }
             ]
           },
